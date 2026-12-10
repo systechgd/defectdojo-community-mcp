@@ -8,7 +8,7 @@
 #     -e DEFECTDOJO_API_KEY=... \
 #     ghcr.io/systechgd/defectdojo-community-mcp:latest
 
-FROM python:3.12-slim@sha256:e695ab189fa2d082b1c61c69a6b888a5adeca61ceeccad107b1ed2a125721a9e AS builder
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder
 
 WORKDIR /build
 
@@ -20,7 +20,7 @@ COPY src ./src
 
 RUN pip install --no-cache-dir --prefix=/install .
 
-FROM python:3.12-slim@sha256:e695ab189fa2d082b1c61c69a6b888a5adeca61ceeccad107b1ed2a125721a9e
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 LABEL org.opencontainers.image.title="defectdojo-community-mcp" \
       org.opencontainers.image.description="Read-only MCP server for DefectDojo Community Edition" \
